@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background-1: var(--background-1);
+  --color-foreground-1: var(--foreground-1);
+  --color-background-2: var(--background-2);
+  --color-foreground-2: var(--foreground-2);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #000000;
+}
+
+.dark {
+  --background-1: #191C38;
+  --foreground-1: #FFFFFF;
+  --background-2: #1E2B4E;
+  --foreground-2: #96A9DD;
+  --primary: #F7EB92;
+  --secondary: #EA5B16;
+}
+
+
+@layer base {
+  body {
+    @apply bg-background-1 text-foreground-1;
+    font-family: 'League Spartan', sans-serif;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 font-semibold text-base transition-colors flex items-center gap-2 rounded-full;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-background-1;
+  }
+
+  .btn-outline {
+    @apply border border-foreground-1;
+  }
+
+  .bubble {
+    @apply border border-foreground-2 px-2 py-1 lg:px-3 lg:py-1.5 rounded-full text-sm font-medium text-foreground-2;
+  }
+
+  .title {
+    @apply text-3xl font-extrabold uppercase;
+  }
+}

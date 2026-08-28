@@ -1,0 +1,57 @@
+---
+import { ArrowRight } from '@lucide/astro'
+
+const items = [
+  'Web',
+  'Mobile',
+  'API',
+  'Base de données',
+  'DevOps',
+  'WebGPU',
+  'AI',
+  'Real Time',
+  'Algorithmie',
+]
+---
+
+<div class="bg-background-2 py-16">
+  <div
+    class="flex flex-col items-center gap-8 px-4 container mx-auto max-w-3xl"
+  >
+    <p class="title">Qui suis-je ?</p>
+    <div class="flex flex-col gap-4">
+      <p class="text-lg text-center">
+        Diplômé en <strong class="font-semibold text-primary"
+          >Science du Logiciel</strong
+        > et <strong class="font-semibold text-primary"
+          >ingénieur chez Akkodis</strong
+        >, je suis également <strong class="font-semibold text-primary"
+          >freelance</strong
+        >.
+      </p>
+      <p class="text-lg text-center">
+        <strong class="font-semibold text-primary">Software engineer</strong>,
+        je conçois et développe des logiciels <strong
+          class="font-semibold text-primary">sur mesure</strong
+        > avec les <strong class="font-semibold text-primary"
+          >meilleures technologies</strong
+        > adaptées à chaque besoin.
+      </p>
+    </div>
+    <div
+      class="flex flex-wrap justify-center items-center gap-2 text-foreground-2"
+    >
+      {
+        items.map((item) => (
+          <>
+            <span class="bubble">{item}</span>
+          </>
+        ))
+      }
+    </div>
+    <button class="btn bg-primary text-background-1">
+      En savoir plus sur moi
+      <ArrowRight class="size-4" />
+    </button>
+  </div>
+</div>

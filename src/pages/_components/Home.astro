@@ -1,0 +1,46 @@
+---
+import { ArrowDown, ArrowRight } from '@lucide/astro'
+
+const items1 = ['TypeScript', 'Rust']
+const items2 = ['Frontend', 'Backend', 'DevOps', 'Etc...']
+const items = [items1, items2]
+---
+
+<div
+  class="h-full lg:h-auto flex flex-col justify-end pb-16 gap-20 pt-20 lg:pt-48"
+>
+  <div class="flex flex-col justify-center items-center">
+    <p class="text-base lg:text-3xl">Salut !</p>
+    <p class="text-5xl lg:text-7xl font-black mt-2">Ronico Billy</p>
+    <p class="uppercase font-bold mt-4">Software engineer</p>
+  </div>
+  <div class="flex flex-col items-center gap-4">
+    <a href="/projets">
+      <button class="btn btn-primary">
+        Voir mes projets
+        <ArrowRight class="size-4" />
+      </button>
+    </a>
+    <a href="/contact">
+      <button class="btn btn-outline"> Me contacter </button>
+    </a>
+  </div>
+  <div class="flex flex-col gap-3">
+    {
+      items.map((subItems) => (
+        <div class="flex flex-wrap justify-center items-center gap-2">
+          {subItems.map((item) => (
+            <>
+              <span class="bubble">{item}</span>
+            </>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <div class="flex justify-center items-center">
+    <button>
+      <ArrowDown />
+    </button>
+  </div>
+</div>

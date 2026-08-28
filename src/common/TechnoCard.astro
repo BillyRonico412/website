@@ -1,0 +1,12 @@
+---
+import type { TechnoInterface } from '@/lib/techno'
+
+interface Props {
+  techno: TechnoInterface
+}
+const { techno } = Astro.props
+---
+
+<span class="bubble">
+  {techno.title}
+</span>

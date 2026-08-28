@@ -12,9 +12,18 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.2.6"
+    "@astrojs/ts-plugin": "^1.10.11",
+    "@lucide/astro": "^1.34.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.2.6",
+    "clsx": "^2.1.1",
+    "install": "^0.13.0",
+    "tailwindcss": "^4.3.3"
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.10"
   }
 }

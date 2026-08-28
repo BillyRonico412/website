@@ -1,0 +1,40 @@
+---
+import { ArrowRight } from '@lucide/astro'
+import TechnoCard from '@/common/TechnoCard.astro'
+import type { ProjectInterface } from '@/lib/project'
+
+interface Props {
+  project: ProjectInterface
+}
+
+const { project } = Astro.props
+---
+
+<div
+  class="border border-foreground-2 px-8 py-6 rounded-4xl bg-background-2 flex flex-col gap-5"
+>
+  <div class="flex justify-between items-center gap-4">
+    <p class="text-xl font-bold">
+      {project.title}
+    </p>
+    <p class="text-xs uppercase font-bold">
+      {project.status}
+    </p>
+  </div>
+  <p>
+    {project.description}
+  </p>
+  <div class="flex flex-wrap gap-2">
+    {project.techno.map((techno) => <TechnoCard techno={techno} />)}
+  </div>
+  <hr class="border-foreground-2" />
+  <div class="flex justify-between items-center gap-4">
+    <p class="text-sm">
+      {project.year}
+    </p>
+    <button class="btn">
+      Voir le projet
+      <ArrowRight />
+    </button>
+  </div>
+</div>

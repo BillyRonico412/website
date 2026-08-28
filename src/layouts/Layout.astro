@@ -1,0 +1,39 @@
+---
+import Header from '@/layouts/Header.astro'
+import '../styles/global.css'
+import MobileMenu from '@/layouts/MobileMenu.astro'
+---
+
+<html
+  lang="en"
+  class="dark"
+>
+  <head>
+    <meta charset="utf-8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <link
+      rel="icon"
+      href="/favicon.ico"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width"
+    />
+    <meta
+      name="generator"
+      content={Astro.generator}
+    />
+    <title>Ronico BILLY - Software engineer</title>
+  </head>
+  <body class="flex flex-col overflow-hidden h-dvh w-dvw">
+    <Header />
+    <main class="flex-1 overflow-y-auto overflow-x-hidden w-full">
+      <slot />
+    </main>
+    <MobileMenu />
+  </body>
+</html>

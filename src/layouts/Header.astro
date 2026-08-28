@@ -1,0 +1,63 @@
+---
+import { FileUser, Menu } from '@lucide/astro'
+import type { NavItem } from '@/utils.ts'
+
+const navItems: NavItem[] = [
+  { label: 'Projets', href: '/projets' },
+  { label: 'Blogs', href: '/blogs' },
+  { label: 'A propos', href: '/a-propos' },
+]
+---
+
+<header class="w-full bg-background-1">
+  <!-- Mobile -->
+  <nav
+    class="flex lg:hidden items-center justify-between p-4 container mx-auto"
+  >
+    <a
+      href="/"
+      class="font-extrabold text-xl hover:text-primary transition-colors"
+      >Ronico Billy</a
+    >
+    <button id="mobile-menu-button">
+      <Menu />
+    </button>
+    <script>
+      import { mobileMenu } from '@/lib/mobile-menu'
+      document
+        .getElementById('mobile-menu-button')
+        ?.addEventListener('click', () => {
+          mobileMenu.show()
+        })
+    </script>
+  </nav>
+
+  <!-- Desktop -->
+  <nav
+    class="hidden lg:flex items-center justify-between p-4 container mx-auto"
+  >
+    <a
+      href="/"
+      class="font-extrabold text-3xl hover:text-primary transition-colors"
+      >Ronico Billy</a
+    >
+    <div class="flex items-center gap-8">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="text-foreground-1 hover:text-primary font-bold text-base uppercase transition-colors"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href="/cv.pdf"
+        class="flex items-center gap-2 text-foreground-1 hover:text-primary font-bold text-base border-1 rounded-full px-4 py-2 transition-colors"
+      >
+        CV <FileUser class="size-5" />
+      </a>
+    </div>
+  </nav>
+</header>

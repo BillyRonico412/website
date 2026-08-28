@@ -1,0 +1,109 @@
+---
+import clsx from 'clsx'
+
+type CareerPathInterface = {
+  start: string
+  end: string
+  title: string
+  subTitle: string
+  items: string[]
+}
+
+const careerPathData: CareerPathInterface[] = [
+  {
+    start: '08/2024',
+    end: "Aujourd'hui",
+    title: 'CDI Développeur Full-stack',
+    subTitle: 'Akkodis, équipe 3DJUUMP · Toulouse',
+    items: [
+      "Création d'application utilisant des données 3D massive",
+      'Développement front-end avec React et Typescript',
+    ],
+  },
+  {
+    start: '01/2022',
+    end: "Aujourd'hui",
+    title: 'Développeur Full-Stack freelance',
+    subTitle: 'Toulouse',
+    items: [
+      'Langages de programmation : TypeScript',
+      'Frontend: React, Next.js, Astro, Tailwind CSS, Shadcn UI, Tanstack Query, Tanstack Router',
+      'Backend: Node.js, Express, tRPC, Drizzle ORM, PostgreSQL, Better Auth',
+      'Déploiement: Docker, Coolify',
+    ],
+  },
+  {
+    start: '08/2021',
+    end: '08/2024',
+    title: 'Master Science du Logiciel',
+    subTitle: 'Université Paul Sabatier · Toulouse',
+    items: [
+      'Méthode Agile SCRUM, Modélisation et Conception avec UML',
+      'Java Spring Boot, Maven, XML',
+      'Web Service REST & SOAP',
+      "Les bases de l'UI/UX",
+    ],
+  },
+  {
+    start: '08/2018',
+    end: '06/2021',
+    title: 'Licence informatique',
+    subTitle: 'Université de la Réunion',
+    items: [
+      'Programmation Web HTML, CSS, JS, PHP, JavaEE, Node JS',
+      'Language de programmation Java, JavaScript, C, Python, SQL',
+      "Compréhension et utilisation d'un environnement Linux",
+    ],
+  },
+]
+
+const getBorderByIndex = (index: number) => {
+  return clsx({
+    'lg:border-b lg:border-r': index === 0,
+    'lg:border-b lg:border-l lg:border-t-0  border-t': index === 1,
+    'lg:border-t lg:border-r border-t': index === 2,
+    'lg:border-t lg:border-l border-t': index === 3,
+  })
+}
+---
+
+<div class="py-16 bg-background-2">
+  <div
+    class="flex flex-col items-center gap-10 container mx-auto max-w-3xl px-4"
+  >
+    <p class="title">Mon parcours</p>
+    <iframe
+      src="https://www.youtube.com/embed/Kweffm42zj4?si=SV7jRy2533uwGJK9"
+      title="YouTube video player"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+      class="w-full aspect-video rounded-2xl"
+    ></iframe>
+    <div
+      class="grid grid-cols-1 lg:grid-cols-2 rounded-2xl border overflow-hidden border-foreground-2"
+    >
+      {
+        careerPathData.map((career, index) => (
+          <div
+            class={clsx(
+              'border-foreground-2 p-6 flex flex-col',
+              getBorderByIndex(index),
+            )}
+          >
+            <p class="text-xs text-foreground-2">
+              {career.start} - {career.end}
+            </p>
+            <p class="text-xl font-bold mt-2">{career.title}</p>
+            <p class="text-sm">{career.subTitle}</p>
+            <ul class="list-disc ml-6 mt-4 flex flex-col gap-2">
+              {career.items.map((item) => (
+                <li class="leading-tight">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
