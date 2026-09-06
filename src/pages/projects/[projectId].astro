@@ -33,7 +33,7 @@ const infoHTML = marked.parse(project.info)
   <div
     class="flex flex-col px-4 items-center py-16 gap-12 container mx-auto max-w-4xl"
   >
-    <p class="text-4xl font-extrabold uppercase">{project.title}</p>
+    <p class="text-4xl font-extrabold uppercase text-center">{project.title}</p>
     <div class="flex flex-wrap justify-center gap-4">
       {project.techno.map((tech) => <TechnoCard techno={tech} />)}
     </div>
