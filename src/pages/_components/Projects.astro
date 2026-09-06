@@ -7,7 +7,7 @@ const projects = await getProjects()
 ---
 
 <div class="bg-background-1 py-16 px-4">
-  <div class="flex flex-col items-center gap-10 container mx-auto max-w-3xl">
+  <div class="flex flex-col items-center gap-10 container mx-auto max-w-4xl">
     <p class="title">Quelques projets</p>
     <div class="flex flex-col gap-10">
       {projects.slice(0, 3).map((project) => <ProjectCard project={project} />)}

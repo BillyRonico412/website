@@ -1,5 +1,6 @@
 ---
 import { ArrowRight } from '@lucide/astro'
+import { marked } from 'marked'
 import TechnoCard from '@/common/TechnoCard.astro'
 import type { ProjectInterface } from '@/lib/project'
 
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { project } = Astro.props
+const descriptionHTML = marked.parse(project.description)
 ---
 
 <div
@@ -21,9 +23,7 @@ const { project } = Astro.props
       {project.status}
     </p>
   </div>
-  <p>
-    {project.description}
-  </p>
+  <div set:html={descriptionHTML} />
   <div class="flex flex-wrap gap-2">
     {project.techno.map((techno) => <TechnoCard techno={techno} />)}
   </div>
@@ -32,9 +32,12 @@ const { project } = Astro.props
     <p class="text-sm">
       {project.year}
     </p>
-    <button class="btn">
+    <a
+      class="btn"
+      href={`/projects/${project.id}`}
+    >
       Voir le projet
       <ArrowRight />
-    </button>
+    </a>
   </div>
 </div>

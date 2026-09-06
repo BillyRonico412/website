@@ -28,3 +28,8 @@ export const getProjects = async () => {
 	const projects = zodProject.array().parse(projectsJson.data)
 	return projects
 }
+
+export const getProjectById = async (id: string) => {
+	const projects = await getProjects()
+	return projects.find((project) => String(project.id) === id)
+}
