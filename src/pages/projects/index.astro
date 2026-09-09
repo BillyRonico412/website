@@ -1,0 +1,19 @@
+---
+import ProjectCard from '@/common/ProjectCard.astro'
+import Layout from '@/layouts/Layout.astro'
+import { getProjects } from '@/lib/project'
+
+const projects = await getProjects()
+---
+
+<Layout>
+  <div
+    class="flex flex-col px-4 items-center py-16 gap-12 container mx-auto max-w-4xl"
+  >
+    <p class="text-4xl font-extrabold text-center">Mes projets</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </div>
+</Layout>

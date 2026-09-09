@@ -27,7 +27,7 @@ const descriptionHTML = marked.parse(project.description)
   <div class="flex flex-wrap gap-2">
     {project.techno.map((techno) => <TechnoCard techno={techno} />)}
   </div>
-  <hr class="border-foreground-2" />
+  <hr class="border-foreground-2 mt-auto" />
   <div class="flex justify-between items-center gap-4">
     <p class="text-sm">
       {project.year}
@@ -35,6 +35,8 @@ const descriptionHTML = marked.parse(project.description)
     <a
       class="btn"
       href={`/projects/${project.id}`}
+      target="_blank"
+      rel="noopener noreferrer"
     >
       Voir le projet
       <ArrowRight />
